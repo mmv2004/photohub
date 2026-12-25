@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhotoHub · Рабочее пространство</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#332c39;background:#f7f4f1;font:16px/1.5 Arial,sans-serif}
+main,nav{max-width:1130px;margin:auto;padding:20px}nav,section,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav strong{font: bold 28px Georgia;color:#583658;margin-right:auto}nav{border-bottom:1px solid #d9cfcb}
+a{color:#673c65;text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}
+h1{font:normal 45px Georgia;letter-spacing:-1px;margin:12px 0 25px}h2{font:normal 25px Georgia;margin:0}
+article,form.sheet{border-radius:16px;background:white;padding:22px;margin:12px 0;border:1px solid #e8dfd9}
+.row{display:grid;grid-template-columns:130px 1.6fr 1fr 1fr}time{color:#714565;font-size:17px;font-weight:bold}
+section{margin-bottom:20px}section a:last-child{margin-left:auto}button,.action{font:inherit;cursor:pointer;background:#61375c;color:white;border:0;border-radius:10px;padding:10px 18px;text-decoration:none}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;border:1px solid #c9bec5;border-radius:8px;padding:10px;background:white;font:inherit}
+form.sheet{max-width:740px}small{color:#766577}.errorlist{color:#a72929}img{max-width:100%;max-height:320px}header{background:#ede5ef;padding:14px 20px;text-align:center}
+@media(max-width:720px){.row{grid-template-columns:1fr}h1{font-size:35px}nav{gap:9px;font-size:14px}nav strong{width:100%}}
+</style></head>
+<body><nav><strong>PhotoHub</strong>
+{% if user.is_authenticated %}
+<a href="{% url 'calendar:calendar' %}">Календарь</a>
+<a href="{% url 'clients:client_list' %}">Клиенты</a>
+<a href="{% url 'studios:studio_list' %}">Локации</a>
+<a href="{% url 'references:reference_list' %}">Референсы</a>
+<a href="{% url 'users:profile' %}">Профиль</a>
+<form action="{% url 'users:logout' %}" method="post">{% csrf_token %}<button>Выйти</button></form>
+{% else %}<a href="{% url 'users:login' %}">Вход</a><a href="{% url 'users:register' %}">Регистрация</a>{% endif %}</nav>
+{% for message in messages %}<header>{{ message }}</header>{% endfor %}
+<main>{% block content %}{% endblock %}</main></body></html>

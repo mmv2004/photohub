@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ object }}</h1>
+{% with object as item %}<article>{{ item.phone_number }} · {{ item.email }} {{ item.notes }}<p><a href="{% url 'clients:client_edit' item.pk %}">Изменить</a> <a href="{% url 'clients:client_delete' item.pk %}">Удалить</a> </p></article>{% endwith %}
+{% endblock %}

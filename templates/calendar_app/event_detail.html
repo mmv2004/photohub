@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ object }}</h1>
+{% with object as item %}<article>{{ item.start_datetime }} · {{ item.client|default:"" }} · {{ item.studio|default:"" }} {{ item.description }}<p><a href="{% url 'calendar:event_edit' item.pk %}">Изменить</a> <a href="{% url 'calendar:event_delete' item.pk %}">Удалить</a> </p></article>{% endwith %}
+{% endblock %}

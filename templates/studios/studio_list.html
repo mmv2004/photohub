@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Локации</h1>
+<section><a href="{% url 'studios:studio_search' %}">Поиск</a><a href="{% url 'studios:studio_add'  %}">+ Добавить</a> </section>{% for item in studios %}<article><h2><a href="{% url 'studios:studio_detail' item.pk %}">{{ item }}</a> </h2>{{ item.city }} · {{ item.full_address }} {{ item.description }}</article>{% empty %}<article>Нет записей</article>{% endfor %}{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&amp;query={{ request.GET.query|urlencode }}">Назад</a>{% endif %} {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&amp;query={{ request.GET.query|urlencode }}">Далее</a>{% endif %}
+{% endblock %}

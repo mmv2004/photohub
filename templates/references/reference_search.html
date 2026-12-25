@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Референсы</h1>
+<form class="sheet">{{ form.as_p }}<button>Найти</button></form>{% for item in references %}<article><h2><a href="{% url 'references:reference_detail' item.pk %}">{{ item }}</a> </h2>{{ item.description }}</article>{% empty %}<article>Нет записей</article>{% endfor %}{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&amp;query={{ request.GET.query|urlencode }}">Назад</a>{% endif %} {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&amp;query={{ request.GET.query|urlencode }}">Далее</a>{% endif %}
+{% endblock %}

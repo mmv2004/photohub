@@ -13,13 +13,13 @@ class StudioForm(forms.ModelForm):
         widgets = {
             'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Название студии или локации'}),
             'location_type': forms.Select(attrs={'class': 'form-select'}),
-            'full_address': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Полный адрес', 'readonly': 'readonly', 'id': 'id_full_address'}),
-            'city': forms.HiddenInput(),
-            'district': forms.HiddenInput(),
+            'full_address': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Полный адрес', 'id': 'id_full_address'}),
+            'city': forms.TextInput(),
+            'district': forms.TextInput(),
             'website': forms.URLInput(attrs={'class': 'form-control', 'placeholder': 'https://example.com'}),
             'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 5, 'placeholder': 'Описание студии, особенности, условия аренды и т.д.'}),
-            'latitude': forms.HiddenInput(attrs={'id': 'id_latitude'}),
-            'longitude': forms.HiddenInput(attrs={'id': 'id_longitude'}),
+            'latitude': forms.NumberInput(attrs={'id': 'id_latitude'}),
+            'longitude': forms.NumberInput(attrs={'id': 'id_longitude'}),
             'is_public': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }
 

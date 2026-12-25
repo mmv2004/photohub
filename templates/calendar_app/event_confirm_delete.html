@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Удаление</h1>
+<form method="post">{% csrf_token %}<p>Удалить {{ object }}?</p><button>Удалить</button></form>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Вход</h1>
+<form class="sheet" method="post" enctype="multipart/form-data">{% csrf_token %}
+{{ form.as_p }}<button>Продолжить</button></form><a href="{% url 'users:password_reset_request' %}">Забыли пароль?</a>
+{% endblock %}
