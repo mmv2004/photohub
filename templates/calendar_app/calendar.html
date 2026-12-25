@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Расписание фотографа</h1>
+<section><a href="?filter=photoshoot">Съёмки</a><a href="?filter=post">Публикации</a>
+<a class="action" href="{% url 'calendar:event_add' %}?filter={{ request.GET.filter|default:'photoshoot'|urlencode }}">+ Новое событие</a></section>
+{% for e in agenda %}
+<article class="row"><time>{{ e.start_datetime|date:"d.m · H:i" }}</time>
+<h2><a href="{% url 'calendar:event_detail' e.pk %}">{{ e.title }}</a></h2>
+<span>{{ e.client|default:"—" }}</span><small>{{ e.studio.name|default:"Без локации" }}</small></article>
+{% empty %}<article>Пока нет событий. Добавьте первое в расписание.</article>{% endfor %}
+{% endblock %}

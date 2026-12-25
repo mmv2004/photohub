@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ object }}</h1>
+{% with object as item %}<article>{{ item.city }} · {{ item.full_address }} {{ item.description }}<p>{% if item.created_by == user %}<a href="{% url 'studios:studio_edit' item.pk %}">Изменить</a> <a href="{% url 'studios:studio_delete' item.pk %}">Удалить</a> <a href="{% url 'studios:studio_add_image' item.pk %}">Добавить фото</a> {% endif %}</p>{% for photo in images %}<p><img src="{{ photo.image.url }}" alt="{{ photo.caption }}"><a href="{% url 'studios:studio_image_delete' photo.pk %}">Удалить фото</a></p>{% endfor %}</article>{% endwith %}
+{% endblock %}

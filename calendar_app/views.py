@@ -37,7 +37,7 @@ class CalendarView(LoginRequiredMixin, TemplateView):
             events = Event.objects.filter(event_type='photoshoot', photographer=user)
         else:
             events = Event.objects.filter(event_type=event_filter, photographer=user)
-        context['events'] = mark_safe(json.dumps(Event.serialize_for_calendar(events)))
+        context['agenda'] = events.select_related('client', 'studio')
 
 
         context['clients'] = Client.objects.filter(photographer=self.request.user)

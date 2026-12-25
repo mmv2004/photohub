@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Обзор</h1>
+<h2>Пользователи</h2>{% for u in users %}<p>{{ u }}</p>{% endfor %}<h2>Студии</h2>{% for s in studios %}<p>{{ s }}</p>{% endfor %}
+{% endblock %}

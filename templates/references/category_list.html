@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Категории</h1>
+<section><a href="{% url 'references:category_add'  %}">+ Добавить</a> </section>{% for item in categories %}<article><h2>{{ item }}</h2>{{ item.description }}<p><a href="{% url 'references:category_edit' item.pk %}">Изменить</a> <a href="{% url 'references:category_delete' item.pk %}">Удалить</a> </p></article>{% empty %}<article>Нет записей</article>{% endfor %}{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&amp;query={{ request.GET.query|urlencode }}">Назад</a>{% endif %} {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&amp;query={{ request.GET.query|urlencode }}">Далее</a>{% endif %}
+{% endblock %}
